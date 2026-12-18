@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from app.api.instamart_routes import router as instamart_router
 from app.api.routes import router
 
 app = FastAPI(
@@ -9,6 +10,11 @@ app = FastAPI(
 )
 
 app.include_router(router, prefix="/api/v1", tags=["Shopping"])
+app.include_router(
+    instamart_router,
+    prefix="/api/v1",
+    tags=["Instamart Integration"],
+)
 
 
 @app.get("/")
